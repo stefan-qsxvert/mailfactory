@@ -52,7 +52,7 @@ public class MailMaker {
   //================================================================================//
 		
 		Properties props = new Properties();
-		props.put("mail.debug", "false");
+		props.put("mail.debug", "true");
 		props.put("mail.smtp.host", "smtp-relay.brevo.com");
 		props.put("mail.smtp.port", "587");
 		props.put("mail.smtp.auth", "true");
@@ -68,7 +68,7 @@ public class MailMaker {
 
         msg.setText("Hello, world!\n");
 		
-//		Transport.send(msg, mailuser, mailpass);
+		Transport.send(msg, mailuser, mailpass);
 		
 		System.out.println("Wysłano wiadomość");
 		
