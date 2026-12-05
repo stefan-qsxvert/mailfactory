@@ -15,7 +15,7 @@ public class Run {
 	
 	public static void main(String[] args) throws AddressException, MessagingException, IOException, SQLException {
 		
-		MailMaker mailMaker = new MailMaker();
+//		MailMaker mailMaker = new MailMaker();
 		//mailMaker.createMail();
 		
 		DBWarker dbWarker = new DBWarker();
@@ -26,8 +26,15 @@ public class Run {
 		ResultSet rs = dbWarker.result(conn);
 		
 		while (rs.next()) {
-			System.out.println(rs.getString(1) + " " + rs.getString(2));
+			MailMaker mailMaker = new  MailMaker(rs.getString(2));
+			mailMaker.createMail();
 		}
+
+//		for (int i = 0; i <= 500000; i++) {
+//			MailMaker mailMaker = new  MailMaker("info@manester.org");
+//			mailMaker.createMail();
+//			System.out.print(i + ": ");
+//		}
 		
 		conn.close();	
 		System.out.println("DB Connected: " + !conn.isClosed());

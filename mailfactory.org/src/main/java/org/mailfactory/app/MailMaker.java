@@ -15,6 +15,13 @@ import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
 
 public class MailMaker {
+	String mailTo;
+	
+	public MailMaker(String mailTo) {
+		this.mailTo = mailTo;
+		System.out.println(mailTo);
+	}
+	
 	
 	public void createMail() throws AddressException, MessagingException, IOException {
 		
@@ -45,7 +52,7 @@ public class MailMaker {
   //================================================================================//
 		
 		Properties props = new Properties();
-		props.put("mail.debug", "true");
+		props.put("mail.debug", "false");
 		props.put("mail.smtp.host", "smtp-relay.brevo.com");
 		props.put("mail.smtp.port", "587");
 		props.put("mail.smtp.auth", "true");
@@ -57,11 +64,11 @@ public class MailMaker {
 		
 		MimeMessage msg = new MimeMessage(session);
 		msg.setFrom(new InternetAddress("info@manester.org"));
-		msg.setRecipients(Message.RecipientType.TO, "no-reply@manester.org");
+		msg.setRecipients(Message.RecipientType.TO, mailTo);
 
         msg.setText("Hello, world!\n");
 		
-		Transport.send(msg, mailuser, mailpass);
+//		Transport.send(msg, mailuser, mailpass);
 		
 		System.out.println("Wysłano wiadomość");
 		
